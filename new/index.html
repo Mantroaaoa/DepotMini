@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depot Mini</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-content">
+            <i class="fas fa-utensils fa-bounce" style="color: orange; font-size: 40px;"></i>
+            <h3>Memasak...</h3>
+        </div>
+    </div>
+    <header>
+        <nav>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul id="nav-list">
+                <li><a href="#menu" onclick="toggleMenu()">Menu</a></li>
+                <li><a href="#pesan" onclick="toggleMenu()">Pesan</a></li>
+                <li><a href="#" onclick="bukaLokasi(); toggleMenu()">Lokasi</a></li>
+                <li><a href="#kontak" onclick="toggleMenu()">Kontak</a></li>
+            </ul>
+
+            <div class="nav-right-group">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" onchange="ubahTema()">
+                        <div class="slider round">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon"></i>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="textNav">
+                    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <h3>Depot <span>Mini</span> <i class="fas fa-store"></i></h3>
+                        <span id="status-toko" class="badge-status">Memuat...</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+    </header>
+
+    <div class="running-text">
+        <marquee scrollamount="8">
+            🔥 <b>PROMO HARI INI:</b> Beli 2 Paket Ayam Geprek GRATIS 1 Es Teh! &nbsp;&nbsp; | &nbsp;&nbsp; ⏰ <b>JAM BUKA:</b> 09.00 - 22.00 WITA &nbsp;&nbsp; | &nbsp;&nbsp; 🛵 Menerima Pesanan untuk Acara & Ulang Tahun
+        </marquee>
+    </div>
+
+    <section class="hero-banner" data-aos="zoom-in">
+        <div class="hero-content">
+            <h1>Lapar? <span>Depot Mini</span> <span class="auto-type" style="color: orange;"></span></h1>
+            
+            <p>Nikmati Ayam Geprek & Kremes terbaik di Abiansemal dengan harga pelajar.</p>
+            <a href="#menu" class="btn-cta">Lihat Menu <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <div class="search-wrapper">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="cari-menu" placeholder="Mau makan apa hari ini? (Cth: Paket A, Minum A...)" onkeyup="cariMenu()">
+        </div>
+    </div>
+
+    <div id="menu" class="container">
+        <div class="pA" data-aos="fade-up">
+            <img src="../img/Ayam Kremes 2.jpg" alt="" style="width: 85%; height: 59%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover;">
+            <h3>
+                Paket A
+            </h3>
+            <h2 class="harga">
+                Rp 23.000
+            </h2>
+            <p>
+                Ayam Kremes + Nasi + Es Teh/Teh Anget
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('paketA', -1)">-</button>
+                <h5 id="qty-paketA">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('paketA', 1)">+</button>
+            </div>
+        </div>
+        <div class="pB" data-aos="fade-up">
+            <img src="../img/Ayam Geprek.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Paket B
+            </h3>
+            <h2 class="harga">
+                Rp 20.000
+            </h2>
+            <p>
+                Ayam Geprek + Nasi + Es Teh/Teh Anget
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('paketB', -1)">-</button>
+                <h5 id="qty-paketB">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('paketB', 1)">+</button>
+            </div>
+        </div>
+        <div class="pC" data-aos="fade-up">
+            <img src="../img/Ayam Lalapan.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Paket C
+            </h3>
+            <h2 class="harga">
+                Rp 16.000
+            </h2>
+            <p>
+                Ayam Lalapan + Nasi + Es Teh/Teh Anget
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('paketC', -1)">-</button>
+                <h5 id="qty-paketC">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('paketC', 1)">+</button>
+            </div>
+        </div>
+        <div class="mA" data-aos="fade-up">
+            <img src="../img/Lalapan.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Menu A
+            </h3>
+            <h2 class="harga">
+                Rp 15.000
+            </h2>
+            <p>
+                Ayam Goreng Lalapan
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('mA', -1)">-</button>
+                <h5 id="qty-mA">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('mA', 1)">+</button>
+            </div>
+        </div>
+        <div class="mB" data-aos="fade-up">
+            <div class="badge">Terlaris!</div>
+            <img src="../img/Geprek.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Menu B
+            </h3>
+            <h2 class="harga">
+                Rp 18.000
+            </h2>
+            <p>
+                Ayam Geprek
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('mB', -1)">-</button>
+                <h5 id="qty-mB">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('mB', 1)">+</button>
+            </div>
+        </div>
+        <div class="mC" data-aos="fade-up">
+            <img src="../img/kremes.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Menu C
+            </h3>
+            <h2 class="harga">
+                Rp 23.000
+            </h2>
+            <p>
+                Ayam Kremes
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('mC', -1)">-</button>
+                <h5 id="qty-mC">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('mC', 1)">+</button>
+            </div>
+        </div>
+        <div class="mC" data-aos="fade-up">
+            <img src="../img/esteh.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Minum A
+            </h3>
+            <h2 class="harga">
+                Rp 5.000
+            </h2>
+            <p>
+                Es Teh
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('minumA', -1)">-</button>
+                <h5 id="qty-minumA">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('minumA', 1)">+</button>
+            </div>
+        </div>
+        <div class="mC" data-aos="fade-up">
+            <img src="../img/teh hangat.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Minum B
+            </h3>
+            <h2 class="harga">
+                Rp 5.000
+            </h2>
+            <p>
+                Teh Hangat
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('minumB', -1)">-</button>
+                <h5 id="qty-minumB">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('minumB', 1)">+</button>
+            </div>
+        </div>
+        <div class="mC"  data-aos="fade-up">
+            <img src="../img/es jeruk.jpg" alt="" style="width: 85%; border: 1px solid transparent; border-radius: 8px; margin: 0; object-fit: cover; height: 59%;">
+            <h3>
+                Minum C
+            </h3>
+            <h2 class="harga">
+                Rp 6.000
+            </h2>
+            <p>
+                Es Jeruk
+            </p>
+            <div class="btnPesan">
+                <button class="kurangPesanan" onclick="updatePorsi('minumC', -1)">-</button>
+                <h5 id="qty-minumC">0</h5>
+                <button class="tambahPesanan" onclick="updatePorsi('minumC', 1)">+</button>
+            </div>
+        </div>
+    </div>
+        <div class="main-wrapper" data-aos="fade-up">
+            <div class="order-card">
+                <h3><i class="fas fa-cash-register"></i> Kasir Depot Mini</h3>
+                
+                <div class="promo-wrapper">
+                    <input type="text" id="input-promo" placeholder="Punya kode promo? (Cth: MANTROAA)" oninput="this.value = this.value.toUpperCase()">
+                    <button onclick="cekPromo()">PAKAI</button>
+                </div>
+                <span id="msg-promo" style="font-size: 12px; display: block; margin-bottom: 10px;"></span>
+
+                <div id="pesan" class="input-group">
+                    <h4 id="display-total-kasir" style="font-size: 24px; color: #2c3e50;">Total: Rp 0</h4>
+                    <h5 id="display-diskon" style="color: #27ae60; display: none; margin: 0;">Hemat: -Rp 0</h5>
+                </div>
+
+                <div class="input-group">
+                    <label>Uang Tunai (Bayar)</label>
+                    <input type="number" id="uang-bayar" class="input-style" placeholder="Masukkan nominal...">
+                </div>
+                
+                <button id="btn-aksi-bayar" onclick="prosesBayar()" class="btn-proses">PROSES BAYAR</button>
+            </div>
+
+            <div id="container-struk" class="struk-wrapper" style="display: none;">
+                <div class="struk-kertas" id="area-cetak">
+                    <div class="struk-header" style="text-align: center; margin-bottom: 10px;">
+                        <h2 style="font-size: 18px; margin:0;">DEPOT MINI</h2>
+                        <p style="margin:0;">Abiansemal, Bali</p>
+                        <p id="tgl-struk" style="font-size: 11px; margin-top: 5px;"></p>
+                    </div>
+                    
+                    <div class="divider-dashed"></div>
+                    
+                    <div id="rincian-item-struk" style="width: 100%; margin: 10px 0;">
+                        </div>
+                    
+                    <div class="divider-dashed"></div>
+                    
+                    <div class="flex-row bold">
+                        <span>TOTAL</span>
+                        <span id="res-total">Rp 0</span>
+                    </div>
+                    <div class="flex-row">
+                        <span>TUNAI</span>
+                        <span id="res-bayar">Rp 0</span>
+                    </div>
+                    <div class="flex-row">
+                        <span>KEMBALI</span>
+                        <span id="res-kembali">Rp 0</span>
+                    </div>
+                    
+                    <div class="divider-dashed"></div>
+                    <p style="text-align: center; font-size: 11px; margin-top: 10px;">TERIMA KASIH ATAS KUNJUNGAN ANDA</p>
+                </div>
+                
+                <button onclick="window.print()" class="btn-cetak">
+                    <i class="fas fa-print"></i> CETAK STRUK
+                </button>
+            </div>
+        </div>
+
+        <a href="#pesan" class="floating-cart" id="float-cart" style="display: none;">
+            <div class="cart-icon">
+                <i class="fas fa-shopping-basket"></i>
+                <span id="badge-count">0</span>
+            </div>
+            <div class="cart-text">
+                <span style="font-size: 10px;">Total</span>
+                <strong id="float-total">Rp 0</strong>
+            </div>
+        </a>
+
+        <div id="notif-pesanan" class="notif-toast">
+            <span id="notif-text">Pesanan ditambahkan!</span>
+            <strong id="notif-total">Total: Rp 0</strong>
+        </div>
+
+
+    <footer class="main-footer" data-aos="fade-in">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h2 class="footer-logo">Depot <span>Mini</span> <i class="fas fa-store"></i></h2>
+                <p>Menyajikan paket makanan lezat dengan harga bersahabat di jantung Abiansemal. Kualitas rasa adalah prioritas kami.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section links">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="#menu">Daftar Menu</a></li>
+                    <li><a href="#pesan">Pesan Sekarang</a></li>
+                    <li><a href="#" onclick="bukaLokasi()">Lokasi</a></li>
+                    <li><a href="#kontak">Hubungi Kami</a></li>
+                </ul>
+            </div>
+
+            <div id="kontak" class="footer-section contact">
+                <h3>Kontak Kami</h3>
+                <p><i class="fas fa-phone"></i> +62 812 3456 789</p>
+                <p><i class="fas fa-envelope"></i> halo@depotmini.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Abiansemal No. 10, Bali</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2026 Depot Mini | <i class="fas fa-heart" style="color: orange;"></i> Mantroaa
+        </div>
+    </footer>
+
+
+
+
+
+    <div id="modal-lokasi" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-map-marked-alt"></i> LOKASI DEPOT</h3>
+                <span class="close-btn" onclick="tutupLokasi()">&times;</span>
+            </div>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.352457896476!2d115.2045!3d-8.5625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23d75e5e5e5e5%3A0x5e5e5e5e5e5e5e5e!2sAbiansemal%2C%20Badung%20Regency%2C%20Bali!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 14px;">
+                Jl. Abiansemal No. 10, Badung, Bali<br>
+                <span style="color: orange; font-size: 12px;">(Buka Setiap Hari: 09.00 - 22.00 WITA)</span>
+            </p>
+        </div>
+    </div>
+    <div id="lightbox" class="lightbox-overlay" onclick="tutupZoom()">
+        <span class="close-zoom">&times;</span>
+        <img id="lightbox-img" src="">
+    </div>
+
+
+    <audio id="audio-pop" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="audio-pay" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+        AOS.init({
+            duration: 800, // Durasi animasi (ms)
+            once: true,    // Animasi hanya sekali (biar ga pusing naik turun)
+            // mirror: true
+        });
+        </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+</body>
+</html>
